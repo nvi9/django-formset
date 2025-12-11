@@ -1,5 +1,9 @@
 ## Changes
 
+- Unreleased
+
+  * `DjangoButton`'s `emit("event name")` action emits the response.
+
 - 2.1.4
   * Fix: In `StepperCollection` only immediate children are considered as `StepperSteps`. This
     caused problems when nesting collections.

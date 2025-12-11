@@ -792,13 +792,11 @@ class DjangoButton {
 	//@allowedAction
 	private emit(namedEvent: string, detail?: Object) {
 		return (response: Response) => {
-			const options = {bubbles: true, cancelable: true};
+			let d = Object.assign({}, {response});
 			if (detail !== undefined) {
-				Object.assign(options, {detail: detail});
-				this.element.dispatchEvent(new CustomEvent(namedEvent, options));
-			} else {
-				this.element.dispatchEvent(new Event(namedEvent, options));
+				Object.assign(d, detail);
 			}
+			this.element.dispatchEvent(new CustomEvent(namedEvent, {bubbles: true, cancelable: true, detail: d}));
 			return Promise.resolve(response);
 		};
 	}
